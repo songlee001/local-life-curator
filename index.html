@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>지역 공간 재발견 코디네이터</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+            line-height: 1.8;
+            color: #2c3e50;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            transition: all 0.3s;
+        }
+        
+        nav.scrolled {
+            padding: 0.8rem 0;
+            box-shadow: 0 2px 30px rgba(0,86,145,0.1);
+        }
+        
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #005691;
+            letter-spacing: -0.5px;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.3rem 0;
+        }
+        
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #FBC02D;
+            transition: all 0.3s;
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover {
+            color: #005691;
+        }
+        
+        nav a:hover:after {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 50%, #fffbf0 100%);
+            padding: 6rem 2rem 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,86,145,0.05) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero:after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(251,192,45,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #005691 0%, #0077c2 100%);
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0,86,145,0.2);
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+        
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, #005691 0%, #0077c2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .hero h1 .accent {
+            color: #FBC02D;
+        }
+        
+        .hero-description {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+        
+        .hero-image {
+            max-width: 1100px;
+            margin: 3rem auto 0;
+            height: 500px;
+            background: linear-gradient(135deg, rgba(0,86,145,0.03) 0%, rgba(251,192,45,0.05) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500"><defs><linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:%23f8f9fa"/><stop offset="100%" style="stop-color:%23ffffff"/></linearGradient></defs><rect fill="url(%23g1)" width="1200" height="500"/><circle cx="200" cy="150" r="80" fill="%23005691" opacity="0.03"/><circle cx="1000" cy="350" r="100" fill="%23FBC02D" opacity="0.05"/><text x="50%" y="45%" text-anchor="middle" fill="%23005691" font-family="sans-serif" font-size="24" font-weight="600">따뜻한 햇살이 비치는</text><text x="50%" y="55%" text-anchor="middle" fill="%23666" font-family="sans-serif" font-size="20">정돈된 공간의 새로운 시작</text></svg>');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            animation: fadeInUp 0.8s ease-out 0.6s both;
+            position: relative;
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            animation: fadeInUp 0.8s ease-out 0.8s both;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #005691;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            color: #666;
+            font-weight: 500;
+        }
+        
+        /* Section Base */
+        section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: #f0f7ff;
+            color: #005691;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+        
+        section h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Problem Section */
+        #problem {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .problem-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.06);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .problem-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #005691 0%, #0077c2 100%);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,86,145,0.15);
+        }
+        
+        .problem-card:hover:before {
+            transform: scaleX(1);
+        }
+        
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .problem-card h4 {
+            color: #005691;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .problem-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .problem-card li {
+            padding: 0.8rem 0 0.8rem 2rem;
+            position: relative;
+            color: #555;
+            font-size: 1.05rem;
+        }
+        
+        .problem-card li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #FBC02D;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .problem-highlight {
+            background: linear-gradient(135deg, #005691 0%, #0077c2 100%);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            box-shadow: 0 15px 50px rgba(0,86,145,0.2);
+        }
+        
+        /* Solution Section */
+        #solution {
+            background: white;
+        }
+        
+        .solution-intro {
+            max-width: 900px;
+            margin: 0 auto 4rem;
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #555;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #FBC02D;
+        }
+        
+        .value-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .value-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 2px solid #e8ecf1;
+            transition: all 0.4s;
+            position: relative;
+        }
+        
+        .value-card:hover {
+            border-color: #005691;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,86,145,0.1);
+        }
+        
+        .value-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .value-card h4 {
+            color: #005691;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .value-card p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        /* Benefits Section */
+        #benefits {
+            background: linear-gradient(180deg, #ffffff 0%, #fffbf0 100%);
+        }
+        
+        .benefits-list {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.05);
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: start;
+            transition: all 0.3s;
+            border-left: 5px solid transparent;
+        }
+        
+        .benefit-card:nth-child(1) {
+            border-left-color: #FBC02D;
+        }
+        
+        .benefit-card:nth-child(2) {
+            border-left-color: #005691;
+        }
+        
+        .benefit-card:nth-child(3) {
+            border-left-color: #00c896;
+        }
+        
+        .benefit-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 50px rgba(0,0,0,0.1);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            line-height: 1;
+        }
+        
+        .benefit-content h4 {
+            color: #1a1a1a;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-content p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+        
+        .benefit-tag {
+            display: inline-block;
+            background: #f0f7ff;
+            color: #005691;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Trust Section */
+        #trust {
+            background: white;
+        }
+        
+        .trust-content {
+            background: linear-gradient(135deg, #f0f7ff 0%, #fffbf0 100%);
+            padding: 4rem;
+            border-radius: 25px;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .trust-content:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #005691 0%, #FBC02D 50%, #00c896 100%);
+        }
+        
+        .mvp-intro {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 3rem;
+            font-weight: 500;
+        }
+        
+        .mvp-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .mvp-item {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+        }
+        
+        .mvp-item strong {
+            display: block;
+            color: #005691;
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .trust-quote {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #005691;
+            font-weight: 600;
+            margin-top: 3rem;
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            border: 2px dashed #005691;
+        }
+        
+        /* Pricing Section */
+        #pricing {
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+        }
+        
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 10px 50px rgba(0,0,0,0.08);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #005691 0%, #0077c2 100%);
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 70px rgba(0,86,145,0.15);
+        }
+        
+        .pricing-badge {
+            display: inline-block;
+            background: #FBC02D;
+            color: #1a1a1a;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .pricing-card h4 {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+        
+        .pricing-condition {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+        
+        .pricing-benefits {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+        }
+        
+        .pricing-benefits li {
+            padding: 0.8rem 0 0.8rem 2rem;
+            position: relative;
+            color: #555;
+        }
+        
+        .pricing-benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #00c896;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .pricing-highlight {
+            background: linear-gradient(135deg, #005691 0%, #0077c2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+        
+        /* CTA Section */
+        #cta {
+            background: linear-gradient(135deg, #005691 0%, #0077c2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #cta:before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        
+        .cta-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        #cta h2 {
+            color: white;
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+        
+        #cta p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+            line-height: 1.8;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #FBC02D;
+            color: #1a1a1a;
+            padding: 1.8rem 5rem;
+            font-size: 1.4rem;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 60px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 10px 40px rgba(251,192,45,0.4);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 60px rgba(251,192,45,0.5);
+        }
+        
+        .cta-button:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .contact-form {
+            margin-top: 4rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+        
+        .contact-form h3 {
+            color: #005691;
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1.2rem;
+            border: 2px solid #e8ecf1;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #005691;
+            box-shadow: 0 0 0 3px rgba(0,86,145,0.1);
+        }
+        
+        .submit-button {
+            width: 100%;
+            background: linear-gradient(135deg, #005691 0%, #0077c2 100%);
+            color: white;
+            padding: 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .submit-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0,86,145,0.3);
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        footer h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #FBC02D;
+        }
+        
+        footer a {
+            color: #FBC02D;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        footer a:hover {
+            opacity: 0.8;
+        }
+        
+        footer p {
+            margin: 0.5rem 0;
+            opacity: 0.8;
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            section h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            nav ul {
+                gap: 1.5rem;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+            }
+            
+            .problem-grid,
+            .value-grid,
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .benefit-card {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .cta-button {
+                padding: 1.5rem 3rem;
+                font-size: 1.2rem;
+            }
+            
+            .hero-image {
+                height: 300px;
+            }
+            
+            .contact-form {
+                padding: 2rem;
+            }
+        }
+        
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="logo">지역공간 코디네이터</div>
+            <ul>
+                <li><a href="#problem">문제</a></li>
+                <li><a href="#solution">솔루션</a></li>
+                <li><a href="#benefits">혜택</a></li>
+                <li><a href="#trust">신뢰</a></li>
+                <li><a href="#pricing">가격</a></li>
+                <li><a href="#cta">신청</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">🚀 BETA 1기 모집 중</span>
+            <h1>
+                당신의 '잠자는 공간'을<br>
+                <span class="highlight">수익이 흐르는</span> <span class="accent">'시작의 공방'</span>으로<br>
+                깨우세요
+            </h1>
+            <p class="hero-description">
+                지역 유휴 공간과 창업가의 아이디어를 연결하여<br>
+                새로운 가치를 창출하는 전문 코디네이팅 서비스
+            </p>
+            <div class="hero-image"></div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">50%</span>
+                    <span class="stat-label">코디네이팅 수수료 할인</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">80%</span>
+                    <span class="stat-label">공간 사용료 할인</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">3-6개월</span>
+                    <span class="stat-label">유연한 단기 계약</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Problem Section -->
+    <section id="problem">
+        <div class="section-header">
+            <span class="section-badge">PROBLEM</span>
+            <h2>지역의 자산은 잠들고<br>열정은 갈 곳을 잃고 있습니다</h2>
+            <p class="section-subtitle">혹시 이런 고민을 하고 계신가요?</p>
+        </div>
+        
+        <div class="problem-grid">
+            <div class="problem-card">
+                <span class="problem-icon">📍</span>
+                <h4>유휴 공간 소유자</h4>
+                <ul>
+                    <li>비어있는 상가를 어떻게 활용해야 할지 막막합니다</li>
+                    <li>장기간 공실로 인한 관리 부담이 걱정됩니다</li>
+                    <li>지역 활력 저하가 우려됩니다</li>
+                    <li>수익 창출 방법을 찾지 못하고 있습니다</li>
+                </ul>
+            </div>
+            
+            <div class="problem-card">
+                <span class="problem-icon">🚀</span>
+                <h4>예비 창업/창직가</h4>
+                <ul>
+                    <li>취미를 직업으로 발전시키고 싶지만 높은 임대료가 부담됩니다</li>
+                    <li>초기 투자 부담 없이 실전 경험을 쌓고 싶습니다</li>
+                    <li>아이디어를 검증할 수 있는 공간이 필요합니다</li>
+                    <li>전문적인 운영 노하우가 부족합니다</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="problem-highlight">
+            우리는 지역의 가장 큰 문제, <strong>'유휴 자원의 낭비'</strong>와 
+            <strong>'청년 세대의 기회 부족'</strong>을 동시에 해결할 수 있는 코디네이터가 필요합니다.
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <div class="section-header">
+            <span class="section-badge">SOLUTION</span>
+            <h2>우리는 공간을 연결하고<br>기회를 디자인합니다</h2>
+        </div>
+        
+        <div class="solution-intro">
+            <strong>"유휴 공간 기반 취미 공방 및 일 경험 코디네이터"</strong>는 잠재력 있는 유휴 공간을 발굴하여, 
+            예비 창직/창업가의 아이디어(취미 공방, 팝업 스토어)와 연결하고 실질적인 운영을 코디네이팅하는 
+            <strong>종합 매니지먼트 솔루션</strong>입니다.
+        </div>
+        
+        <div class="value-grid">
+            <div class="value-card">
+                <span class="value-icon">🔄</span>
+                <h4>공간 재해석</h4>
+                <p>방치된 공간을 수익 창출형 단기 공방/체험 공간으로 신속하게 리모델링(팝업)합니다. 전문가의 컨설팅으로 공간의 잠재력을 최대한 끌어냅니다.</p>
+            </div>
+            
+            <div class="value-card">
+                <span class="value-icon">🎯</span>
+                <h4>맞춤형 연결</h4>
+                <p>공간의 특성과 창직가의 니즈를 심층 분석하여 최적의 매칭을 주선합니다. 성공적인 시작을 위한 완벽한 조합을 만듭니다.</p>
+            </div>
+            
+            <div class="value-card">
+                <span class="value-icon">🛠️</span>
+                <h4>실전 코디네이팅</h4>
+                <p>초기 기획부터 마케팅, 운영 노하우까지 원스톱으로 실전 지원합니다. 혼자서는 어려운 창업 과정을 함께 동행합니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="section-header">
+            <span class="section-badge">BENEFITS</span>
+            <h2>당신이 얻게 될<br>3가지 명확한 혜택</h2>
+        </div>
+        
+        <div class="benefits-list">
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <div class="benefit-content">
+                    <span class="benefit-tag">예비 창직가</span>
+                    <h4>초기 비용 Zero에 가까운 실전 경험</h4>
+                    <p>비싼 보증금/월세 걱정 없이, 팝업 스토어 형태의 미니 공방을 저렴한 사용료만으로 즉시 운영하며 시장 반응을 테스트할 수 있습니다. 실패 부담을 최소화하고 성공 가능성을 높입니다.</p>
+                </div>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">✨</div>
+                <div class="benefit-content">
+                    <span class="benefit-tag">공간 소유자</span>
+                    <h4>잠자는 공간의 가치 증대</h4>
+                    <p>방치된 공간을 단기간에 임시 수익이 발생하는 활력 있는 장소로 변모시켜, 잠재적 장기 임대 수요를 창출합니다. 관리 부담은 줄이고 수익은 늘립니다.</p>
+                </div>
+            </div>
+            
+            <div class="benefit-card">
+                <div class="benefit-icon">🤝</div>
+                <div class="benefit-content">
+                    <span class="benefit-tag">모두에게</span>
+                    <h4>지역 커뮤니티 및 네트워크 구축</h4>
+                    <p>지역 상권 활성화에 기여함과 동시에, 코디네이터의 전문적인 연결을 통해 지역 내 다양한 협력 기회를 확보할 수 있습니다. 함께 성장하는 생태계를 만듭니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section id="trust">
+        <div class="section-header">
+            <span class="section-badge">TRUST</span>
+            <h2>가장 저렴하고 빠르게 검증된<br>실현 가능한 MVP 계획</h2>
+        </div>
+        
+        <div class="trust-content">
+            <p class="mvp-intro">
+                우리는 이미 첫 번째 파일럿 프로젝트를 준비하고 있습니다.
+            </p>
+            
+            <div class="mvp-grid">
+                <div class="mvp-item">
+                    <strong>MVP 형태</strong>
+                    시장 내 유휴 점포 1곳을 팝업 스토어용 '공용 공간'으로 셀프 리모델링하여 시범 운영합니다.
+                </div>
+                
+                <div class="mvp-item">
+                    <strong>1차 검증 대상</strong>
+                    지역 대학 창업 동아리를 대상으로 공간 사용료를 최소화하고, 아이디어 실행에 집중하도록 지원합니다.
+                </div>
+                
+                <div class="mvp-item">
+                    <strong>협력 파트너</strong>
+                    로컬 브랜딩 협회, 지역 소상공인 지원 센터 등 전문 기관과의 협력으로 프로그램의 전문성과 신뢰도를 높입니다.
+                </div>
+            </div>
+            
+            <div class="trust-quote">
+                이 서비스는 단순한 공간 중개가 아닌, 실질적인 지역 경제 활성화와 개인 성장의 인큐베이터 역할을 합니다.
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="section-header">
+            <span class="section-badge">PRICING</span>
+            <h2>[BETA 1기] 공간활용 파일럿<br>프로젝트 특별 모집</h2>
+            <p class="section-subtitle">
+                우리의 핵심 가치를 함께 검증할 초기 베타 테스터에게만 특별한 혜택을 제공합니다.
+            </p>
+        </div>
+        
+        <div class="pricing-cards">
+            <div class="pricing-card">
+                <span class="pricing-badge">✨ BETA 특별</span>
+                <h4>유휴 공간 소유자</h4>
+                
+                <div class="pricing-condition">
+                    <strong>조건 (베타 1기 한정)</strong><br>
+                    3~6개월 단기 계약 동의 (팝업 스토어 운영용)
+                </div>
+                
+                <ul class="pricing-benefits">
+                    <li>코디네이팅 수수료 50% 할인</li>
+                    <li>공간 리모델링 컨설팅 무상 제공</li>
+                    <li>마케팅 및 홍보 지원</li>
+                    <li>운영 중 24시간 관리 지원</li>
+                </ul>
+                
+                <div class="pricing-highlight">
+                    특별 할인가 적용
+                </div>
+            </div>
+            
+            <div class="pricing-card">
+                <span class="pricing-badge">🚀 BETA 특별</span>
+                <h4>예비 창직/창업가</h4>
+                
+                <div class="pricing-condition">
+                    <strong>조건 (베타 1기 한정)</strong><br>
+                    공간 운영 아이디어 명확화 및 포트폴리오 제출
+                </div>
+                
+                <ul class="pricing-benefits">
+                    <li>초기 1개월 간 공간 사용료 80% 할인</li>
+                    <li>마케팅 자료 제작 지원</li>
+                    <li>사업 기획 및 컨설팅</li>
+                    <li>운영 교육 프로그램 제공</li>
+                </ul>
+                
+                <div class="pricing-highlight">
+                    특별 할인가 적용
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <div class="cta-content">
+            <h2>지금, 당신의 공간과 아이디어에<br>새로운 숨결을 불어넣으세요</h2>
+            <p>
+                더 이상 머뭇거리지 마십시오. 비어있는 공간은 기회이며, 당신의 취미는 잠재적인 직업입니다.<br>
+                <strong>전문 코디네이터가 모든 복잡한 과정을 함께합니다.</strong>
+            </p>
+            
+            <a href="#contact-form" class="cta-button">무료 공간 컨설팅 신청하기</a>
+            
+            <div class="contact-form" id="contact-form">
+                <h3>📋 파일럿 참여 신청하기</h3>
+                <form>
+                    <div class="form-group">
+                        <input type="text" placeholder="이름 *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="이메일 *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" placeholder="연락처 *" required>
+                    </div>
+                    <div class="form-group">
+                        <select required>
+                            <option value="">문의 유형 선택 *</option>
+                            <option value="owner">유휴 공간 소유자</option>
+                            <option value="creator">예비 창직/창업가</option>
+                            <option value="other">기타 문의</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="문의 내용 (공간 위치, 아이디어, 기대사항 등을 자유롭게 적어주세요)" rows="6" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">지금 신청하기 →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <h4>지역 공간 재발견 코디네이터 서비스</h4>
+        <p>이메일: <a href="mailto:contact@localcodi.com">contact@localcodi.com</a></p>
+        <p style="margin-top: 2rem; opacity: 0.6; font-size: 0.9rem;">
+            © 2024 Local Space Coordinator. All rights reserved.
+        </p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const inputs = this.querySelectorAll('input[required], select[required], textarea[required]');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#ff4444';
+                } else {
+                    input.style.borderColor = '#e8ecf1';
+                }
+            });
+            
+            if (isValid) {
+                alert('🎉 신청이 완료되었습니다!\n\n빠른 시일 내에 담당자가 연락드리겠습니다.\n함께 새로운 기회를 만들어가요!');
+                this.reset();
+            } else {
+                alert('⚠️ 필수 항목을 모두 입력해주세요.');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.problem-card, .value-card, .benefit-card, .pricing-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease-out';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
